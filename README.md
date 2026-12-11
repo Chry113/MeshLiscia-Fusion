@@ -45,6 +45,12 @@ The interface text is in Italian. *Solido liscio* means "smooth solid" and *Impo
 
 ## Requirements and limits
 
+> **⚠️ Licence required: Prismatic mesh conversion is NOT available in *Fusion for Personal Use* (free/hobbyist licence).**
+> It works with a paid Fusion subscription, an Education licence or a Startup licence.
+> With a Personal Use licence, the add-in stops at the conversion step and shows
+> `Non convertite: … No rights for mesh conversion`. This is a Fusion licence limit, not a bug: no add-in can get around it.
+> Quick check: *Mesh → Modify → Convert Mesh* → if **Prismatic** is greyed out in the *Method* menu, MeshLiscia won't work for you.
+
 - The design must be **parametric** (timeline on). The add-in warns you if it isn't.
 - Best on **mechanical / prismatic parts**: boxes, brackets, covers, enclosures, printed parts.
 - Organic meshes (faces, figures, 3D scans of sculptures) can fail the prismatic conversion. The summary tells you which mesh was not converted.

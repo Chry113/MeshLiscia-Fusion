@@ -42,6 +42,12 @@ Su un secondo pezzo (il coperchio) il volume è passato da 58,422 cm³ (mesh) a 
 
 ## Requisiti e limiti
 
+> **⚠️ Serve la licenza giusta: la conversione mesh *Prismatica* NON è disponibile in *Fusion per uso personale* (licenza gratuita/hobbistica).**
+> Funziona con un abbonamento Fusion a pagamento, con la licenza Education o con quella Startup.
+> Con la licenza per uso personale l'add-in si ferma al passaggio di conversione e mostra
+> `Non convertite: … No rights for mesh conversion`. È un limite della licenza di Fusion, non un errore: nessun add-in può aggirarlo.
+> Verifica veloce: *Mesh → Modifica → Converti mesh* → se nel menu *Metodo* **Prismatico** è grigio, MeshLiscia non funzionerà.
+
 - Il progetto deve essere **parametrico** (cronologia attiva). Se non lo è, l'add-in avvisa.
 - Rende al meglio su **pezzi meccanici / prismatici**: scatole, staffe, coperchi, contenitori, pezzi stampati in 3D.
 - Con mesh organiche (volti, figure, scansioni di sculture) la conversione prismatica può fallire. Il riepilogo indica quale mesh non è stata convertita.
