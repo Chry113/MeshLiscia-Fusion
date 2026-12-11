@@ -63,6 +63,19 @@ def converti_liscio(mesh_body, nascondi_mesh=True):
     return [f.bodies.item(i) for i in range(f.bodies.count)]
 
 
+def _spiega_errore(e):
+    """Testo chiaro per l'errore di licenza; altrimenti l'errore originale."""
+    t = str(e)
+    if 'No rights for mesh conversion' in t:
+        return ('la tua licenza di Fusion non include la conversione Prismatica '
+                '(serve abbonamento a pagamento, Education o Startup; non è disponibile '
+                'con la licenza per uso personale). I gruppi di facce sono stati generati, '
+                'ma la mesh non è stata convertita.\n'
+                '   your Fusion licence does not include Prismatic mesh conversion '
+                '(paid, Education or Startup licence required).')
+    return t
+
+
 def _riepilogo(corpi):
     righe = []
     for b in corpi:
@@ -107,7 +120,7 @@ class ConvExecute(adsk.core.CommandEventHandler):
                     log('Converti: {} convertita'.format(nome))
                 except Exception as e:
                     log('Converti: ERRORE su {}:\n{}'.format(nome, traceback.format_exc()))
-                    errori.append('{}: {}'.format(nome, e))
+                    errori.append('{}: {}'.format(nome, _spiega_errore(e)))
             msg = _riepilogo(corpi)
             if errori:
                 msg += '\n\nNon convertite:\n' + '\n'.join(errori)
@@ -153,7 +166,7 @@ class ImpExecute(adsk.core.CommandEventHandler):
                         corpi += converti_liscio(mb, True)
                 except Exception as e:
                     log('Importa: ERRORE su {}:\n{}'.format(path, traceback.format_exc()))
-                    errori.append('{}: {}'.format(os.path.basename(path), e))
+                    errori.append('{}: {}'.format(os.path.basename(path), _spiega_errore(e)))
             msg = _riepilogo(corpi)
             if errori:
                 msg += '\n\nNon convertiti:\n' + '\n'.join(errori)
